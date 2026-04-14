@@ -32,7 +32,10 @@ export const SubmitButton = () => {
             return;
         }
 
-        const result = await submitPipeline({ nodes: nodesPayload, edges: edgesPayload });
+        const result = await submitPipeline({
+            nodes: nodesPayload,
+            edges: edgesPayload,
+        });
 
         if (!result.success) {
             toast.error(result.error || t("apiError"));
