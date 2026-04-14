@@ -20,15 +20,17 @@ export const PipelineManagerModal = ({ isOpen, onClose }) => {
     const {
         nodes,
         edges,
+        currentPipelineId,
         setPipelineMetadata,
         loadPipelineIntoCanvas,
-        setCurrentPipelineId, // ✅ Added this
+        setCurrentPipelineId,
     } = useStore((state) => ({
         nodes: state.nodes,
         edges: state.edges,
+        currentPipelineId: state.currentPipelineId,
         setPipelineMetadata: state.setPipelineMetadata,
         loadPipelineIntoCanvas: state.loadPipelineIntoCanvas,
-        setCurrentPipelineId: state.setCurrentPipelineId, // ✅ Added this
+        setCurrentPipelineId: state.setCurrentPipelineId,
     }));
 
     // Fetch pipelines on open
@@ -99,8 +101,7 @@ export const PipelineManagerModal = ({ isOpen, onClose }) => {
                 await deletePipeline(pipelineId);
                 toast.success(t("pipelineDeleted") || "Pipeline deleted");
                 await fetchPipelines();
-                // ✅ Clear current pipeline ID if deleted pipeline was current
-                if (pipelineId === useStore.getState().currentPipelineId) {
+                if (pipelineId === currentPipelineId) {
                     setCurrentPipelineId(null);
                 }
             } catch (error) {
